@@ -104,67 +104,115 @@
     <!-- Kanvas SVG 1200x800 Responsif / Dapat Diperbesar Lebar Penuh -->
     <div class="relative overflow-auto max-h-[760px] rounded-2xl border border-emerald-900/20 bg-[#eaf4ec]">
       <div :style="zoom === 1 ? 'width: 100%;' : `width: ${zoom * 100}%;`" class="transition-all duration-200">
-        <svg viewBox="0 0 1200 800" class="w-full h-auto block select-none" role="img" aria-label="Peta Perkemahan Interaktif Bukit Embun 1200x800">
+        <svg viewBox="0 0 1200 800" class="w-full h-full select-none" role="img" aria-label="Bukit Embun 1200x800 Interactive Campsite Map">
           <defs>
             <pattern id="bookedHatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
               <line x1="0" y1="0" x2="0" y2="10" stroke="#94a3b8" stroke-width="3.5" />
             </pattern>
+            <linearGradient id="chasmGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e293b" />
+              <stop offset="70%" stop-color="#334155" />
+              <stop offset="100%" stop-color="#475569" />
+            </linearGradient>
           </defs>
 
-          <!-- Garis Kontur Topografi -->
-          <path d="M 0,80 Q 450,25 1200,75" fill="none" stroke="#b7e4c7" stroke-width="2.5" stroke-dasharray="8 6" />
-          <path d="M 0,275 Q 600,245 1200,285" fill="none" stroke="#b7e4c7" stroke-width="2.5" stroke-dasharray="8 6" />
-          <path d="M 0,520 Q 580,490 1200,530" fill="none" stroke="#b7e4c7" stroke-width="2.5" stroke-dasharray="8 6" />
+          <!-- TOP EDGE: CLIFF OVERLOOK & CHASM (JURANG TIMUR) -->
+          <path d="M 0,0 L 1200,0 L 1200,108 Q 920,132 600,112 Q 280,92 0,118 Z" fill="url(#chasmGrad)" />
+          <!-- Cliff Safety Guardrail & Contour Lines -->
+          <path d="M 0,118 Q 280,92 600,112 Q 920,132 1200,108" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="10 6" />
+          <path d="M 0,48 Q 350,25 700,45 Q 980,62 1200,38" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.6" />
+          <path d="M 0,82 Q 300,58 650,78 Q 950,95 1200,72" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.6" />
 
-          <!-- Latar Belakang Area Zona -->
-          <rect x="450" y="65" width="710" height="205" rx="20" fill="#d8f3dc" opacity="0.45" />
-          <text x="470" y="85" font-size="11" font-weight="bold" fill="#1b4332" letter-spacing="1.5">ZONA A &bull; SUNRISE RIDGE (1.425 MDPL)</text>
+          <text x="600" y="42" text-anchor="middle" font-size="13" font-weight="bold" fill="#f8fafc" letter-spacing="3">
+            &#9888; Tepi Jurang Timur &amp; Lautan Awan dan Matahari Terbit
+          </text>
+          <text x="600" y="64" text-anchor="middle" font-size="10.5" fill="#cbd5e1" letter-spacing="1.5">
+            Tepi Curam &bull; Tetap Berada di belakang garis pengaman
+          </text>
 
-          <rect x="50" y="285" width="595" height="210" rx="20" fill="#d8f3dc" opacity="0.45" />
-          <text x="70" y="305" font-size="11" font-weight="bold" fill="#1b4332" letter-spacing="1.5">ZONA B &bull; PINE GROVE WOODLAND</text>
-
-          <rect x="670" y="285" width="490" height="210" rx="20" fill="#d8f3dc" opacity="0.45" />
-          <text x="690" y="305" font-size="11" font-weight="bold" fill="#1b4332" letter-spacing="1.5">ZONA C &bull; MIST VALLEY TERRACE</text>
-
-          <rect x="430" y="540" width="730" height="225" rx="20" fill="#d8f3dc" opacity="0.45" />
-          <text x="450" y="560" font-size="11" font-weight="bold" fill="#1b4332" letter-spacing="1.5">ZONA D &bull; STARLIGHT OBSERVATION PLATEAU</text>
-
-          <!-- Jalur Pendakian Utama -->
-          <path d="M 130,175 L 130,275 L 1140,275" fill="none" stroke="#d4a373" stroke-width="7" stroke-linecap="round" opacity="0.75" />
-          <path d="M 655,275 L 655,525 L 1140,525" fill="none" stroke="#d4a373" stroke-width="7" stroke-linecap="round" opacity="0.75" />
-          <text x="240" y="268" font-size="10" fill="#7f5539" font-weight="bold" letter-spacing="1">JALUR PUNGGUNG UTARA</text>
-          <text x="760" y="518" font-size="10" fill="#7f5539" font-weight="bold" letter-spacing="1">JALAN KAYU DATARAN SELATAN</text>
-
-          <!-- Penanda Lokasi Lingkungan -->
-          <g transform="translate(55, 75)">
-            <rect width="150" height="64" rx="14" fill="#1B4332" />
-            <text x="75" y="28" text-anchor="middle" font-size="12" fill="#fefae0" font-weight="bold">GERBANG UTAMA &amp; QR</text>
-            <text x="75" y="46" text-anchor="middle" font-size="10" fill="#95d5b2">Pusat Check-In &amp; Alat</text>
+          <!-- Sunrise Viewing Deck -->
+          <g transform="translate(505, 84)">
+            <rect width="190" height="36" rx="10" fill="#fefae0" stroke="#dda15e" stroke-width="2" />
+            <text x="95" y="22" text-anchor="middle" font-size="11" fill="#9c5518" font-weight="bold">&#9728; SUNRISE VIEWING DECK</text>
           </g>
 
-          <g transform="translate(230, 75)">
-            <rect width="185" height="64" rx="14" fill="#fefae0" stroke="#dda15e" stroke-width="2" />
-            <text x="92" y="28" text-anchor="middle" font-size="11" fill="#9c5518" font-weight="bold">&#9728; GARDU PANDANG TERBIT</text>
-            <text x="92" y="45" text-anchor="middle" font-size="9.5" fill="#7f5539">Tebing Pandang Timur</text>
+          <!-- MIDDLE PLATEAU: CAMPING ZONES A - D -->
+          <!-- Zone A Backdrop -->
+          <rect x="50" y="142" width="1100" height="128" rx="18" fill="#d8f3dc" opacity="0.55" />
+          <text x="70" y="164" font-size="11" font-weight="bold" fill="#1b4332" letter-spacing="1.5">ZONE A &bull; Bukit Matahari Terbit (Pemandangan Tepi Matahari Terbit &bull; 1,435 MDPL)</text>
+
+          <!-- Zone B Backdrop -->
+          <rect x="50" y="286" width="525" height="176" rx="18" fill="#d8f3dc" opacity="0.55" />
+          <text x="70" y="308" font-size="11" font-weight="bold" fill="#1b4332" letter-spacing="1.5">ZONE B &bull; PINE GROVE WOODLAND</text>
+
+          <!-- Zone C Backdrop -->
+          <rect x="615" y="286" width="535" height="176" rx="18" fill="#d8f3dc" opacity="0.55" />
+          <text x="635" y="308" font-size="11" font-weight="bold" fill="#1b4332" letter-spacing="1.5">ZONE C &bull; MIST VALLEY TERRACE</text>
+
+          <!-- Zone D Backdrop -->
+          <rect x="210" y="472" width="780" height="145" rx="18" fill="#d8f3dc" opacity="0.55" />
+          <text x="230" y="492" font-size="11" font-weight="bold" fill="#1b4332" letter-spacing="1.5" opacity="0">ZONE D</text>
+
+          <!-- Campfire Amphitheater (Left of Zone D) -->
+          <g transform="translate(55, 480)">
+            <rect width="135" height="130" rx="18" fill="#bc6c25" opacity="0.92" />
+            <text x="67" y="60" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">Api Unggun</text>
+            <text x="67" y="77" text-anchor="middle" font-size="10.5" fill="#fefae0">Area Berkumpul</text>
           </g>
 
-          <g transform="translate(70, 560)">
-            <circle cx="65" cy="65" r="55" fill="#bc6c25" opacity="0.92" />
-            <text x="65" y="61" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">API UNGGUN</text>
-            <text x="65" y="77" text-anchor="middle" font-size="10" fill="#fefae0">Amfiteater</text>
+          <!-- Campfire / Gathering Lawn (Right of Zone D) -->
+          <g transform="translate(1010, 480)">
+            <rect width="140" height="130" rx="18" fill="#52796f" opacity="0.9" />
+            <text x="70" y="60" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="bold">STARLIGHT</text>
+            <text x="70" y="77" text-anchor="middle" font-size="10" fill="#d8f3dc">Lahan Terbuka</text>
           </g>
 
-          <g transform="translate(235, 580)">
-            <rect width="155" height="52" rx="12" fill="#475569" />
-            <text x="77" y="24" text-anchor="middle" font-size="11" fill="#f8fafc" font-weight="bold">KAMAR MANDI</text>
-            <text x="77" y="39" text-anchor="middle" font-size="9.5" fill="#cbd5e1">Air Hangat &amp; Musala</text>
+          <!-- CENTRAL PEDESTRIAN FOOTPATH (Bottom Gate -> North Ridge) -->
+          <path d="M 595,675 L 595,275" fill="none" stroke="#d4a373" stroke-width="10" stroke-linecap="round" opacity="0.85" />
+          <path d="M 120,275 L 1080,275" fill="none" stroke="#d4a373" stroke-width="7" stroke-linecap="round" opacity="0.75" />
+          <text x="595" y="468" text-anchor="middle" font-size="9.5" fill="#7f5539" font-weight="bold" letter-spacing="1">MAIN CAMP TRAIL</text>
+
+          <!-- BOTTOM BASECAMP & ARRIVAL AREA (y = 630..800 — NO CAMPING PLOTS) -->
+          <rect x="0" y="630" width="1200" height="170" fill="#e7e5e4" />
+          <line x1="0" y1="630" x2="1200" y2="630" stroke="#a8a29e" stroke-width="2" stroke-dasharray="6 4" />
+          <text x="600" y="650" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#57534e" letter-spacing="2">
+            BASECAMP ARRIVAL &amp; PUBLIC FACILITIES ZONE (NO CAMPING PLOTS)
+          </text>
+
+          <!-- Left Bottom: Parking Lot -->
+          <g transform="translate(50, 668)">
+            <rect width="380" height="106" rx="16" fill="#475569" />
+            <text x="190" y="45" text-anchor="middle" font-size="15" fill="#f8fafc" font-weight="bold" letter-spacing="1.5">P &bull; Parkit</text>
+            <text x="190" y="68" text-anchor="middle" font-size="11" fill="#cbd5e1">Mobil &amp; Motor Area &bull; 24 jam Kemananan</text>
           </g>
 
-          <!-- Kapling Kemah Dinamis -->
+          <!-- Bottom Center: Main Entrance Gate & QR Check-In -->
+          <g transform="translate(465, 662)">
+            <rect width="260" height="116" rx="18" fill="#1B4332" stroke="#DDA15E" stroke-width="3" />
+            <text x="130" y="38" text-anchor="middle" font-size="11" fill="#DDA15E" font-weight="bold" letter-spacing="1.5">&#9650; Masuk &#9650;</text>
+            <text x="130" y="62" text-anchor="middle" font-size="15" fill="#fefae0" font-weight="bold">Gerbang Utama &amp; QR</text>
+            <text x="130" y="83" text-anchor="middle" font-size="10.5" fill="#95d5b2">Pindai Tiket dan Sewa Peralatan</text>
+          </g>
+
+          <!-- Right Bottom 1: Canteen / Warung -->
+          <g transform="translate(755, 668)">
+            <rect width="195" height="106" rx="16" fill="#9c5518" />
+            <text x="97" y="46" text-anchor="middle" font-size="13.5" fill="#fefae0" font-weight="bold">Kantin</text>
+            <text x="97" y="67" text-anchor="middle" font-size="10.5" fill="#fde68a">Kopi, Makanan &amp; Kebutuhan lain</text>
+          </g>
+
+          <!-- Right Bottom 2: Public Toilets & Prayer Room -->
+          <g transform="translate(968, 668)">
+            <rect width="182" height="106" rx="16" fill="#334155" />
+            <text x="91" y="46" text-anchor="middle" font-size="13.5" fill="#f8fafc" font-weight="bold">TOILETS</text>
+            <text x="91" y="67" text-anchor="middle" font-size="10.5" fill="#cbd5e1">Kamar mandi &amp; Musholla</text>
+          </g>
+
+          <!-- Dynamic Camping Plots -->
           @foreach($availability['plots'] as $plotItem)
           @php
           $coords = $plotItem['layout_coordinates'];
-          $plotZone = $coords['zone'] ?? 'Main Zone';
+          $plotZone = $coords['zone'] ?? 'Zona Utama';
           @endphp
           <g transform="translate({{ $coords['x'] }}, {{ $coords['y'] }})"
             @click="togglePlotById({{ $plotItem['id'] }})"
@@ -174,7 +222,7 @@
             :tabindex="isPlotAvailable({{ $plotItem['id'] }}) ? 0 : -1"
             role="button"
             :aria-pressed="isPlotSelected({{ $plotItem['id'] }}) ? 'true' : 'false'"
-            :aria-label="`{{ $plotItem['name'] }} - Maks. {{ $plotItem['capacity'] }} tamu`"
+            :aria-label="`{{ $plotItem['name'] }} - Max {{ $plotItem['capacity'] }} guests`"
             data-area-id="{{ $plotItem['id'] }}"
             :data-status="getPlotStatus({{ $plotItem['id'] }})"
             :opacity="(activeZone === 'All Zones' || activeZone === @js($plotZone)) ? 1 : 0.25"
@@ -201,7 +249,7 @@
               text-anchor="middle"
               font-size="10"
               :fill="isPlotSelected({{ $plotItem['id'] }}) ? '#1B4332' : (isPlotAvailable({{ $plotItem['id'] }}) ? '#d8f3dc' : '#64748b')"
-              x-text="isPlotSelected({{ $plotItem['id'] }}) ? '✓ {{ $plotItem['capacity'] }} org' : (isPlotAvailable({{ $plotItem['id'] }}) ? '{{ $plotItem['capacity'] }} org' : 'PENUH')">
+              x-text="isPlotSelected({{ $plotItem['id'] }}) ? '✓ {{ $plotItem['capacity'] }}p' : (isPlotAvailable({{ $plotItem['id'] }}) ? '{{ $plotItem['capacity'] }} pax' : 'FULL')">
             </text>
           </g>
           @endforeach

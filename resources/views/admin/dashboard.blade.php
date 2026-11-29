@@ -174,17 +174,14 @@
         </div>
         <div class="rounded-2xl border border-emerald-900/20 bg-[#eaf4ec] overflow-hidden">
           <svg viewBox="0 0 1200 800" @click="pickCoordinate($event)" class="w-full h-auto cursor-crosshair select-none">
-            <rect x="450" y="65" width="710" height="205" rx="20" fill="#d8f3dc" opacity="0.5" />
-            <rect x="50" y="285" width="595" height="210" rx="20" fill="#d8f3dc" opacity="0.5" />
-            <rect x="670" y="285" width="490" height="210" rx="20" fill="#d8f3dc" opacity="0.5" />
-            <rect x="430" y="540" width="730" height="225" rx="20" fill="#d8f3dc" opacity="0.5" />
+            @include('partials.campsite-map-terrain')
 
             <!-- Kapling yang Sudah Ada -->
             @foreach($campingAreas as $area)
             @php $c = $area->layout_coordinates; @endphp
             <g transform="translate({{ $c['x'] ?? 0 }}, {{ $c['y'] ?? 0 }})">
               <rect width="{{ $c['width'] ?? 100 }}" height="{{ $c['height'] ?? 64 }}" rx="10"
-                fill="{{ $area->status === 'available' ? '#2D6A4F' : '#94a3b8' }}" opacity="0.85" />
+                fill="{{ $area->status === 'available' ? '#2D6A4F' : '#94a3b8' }}" opacity="0.9" />
               <text x="{{ ($c['width'] ?? 100) / 2 }}" y="{{ (($c['height'] ?? 64) / 2) + 4 }}"
                 text-anchor="middle" font-size="11" fill="#ffffff" font-weight="bold">
                 {{ \Illuminate\Support\Str::afterLast($area->name, ' ') }}
@@ -599,10 +596,10 @@
     return {
       activeTab: config.defaultTab || 'plots',
       newPlot: {
-        x: 100,
-        y: 160,
-        width: 110,
-        height: 64
+        x: 240,
+        y: 485,
+        width: 112,
+        height: 56
       },
       pickCoordinate(event) {
         const svg = event.currentTarget;
@@ -612,8 +609,8 @@
         const clickX = Math.round((event.clientX - rect.left) * scaleX - (this.newPlot.width / 2));
         const clickY = Math.round((event.clientY - rect.top) * scaleY - (this.newPlot.height / 2));
 
-        this.newPlot.x = Math.max(0, Math.min(1200 - this.newPlot.width, clickX));
-        this.newPlot.y = Math.max(0, Math.min(800 - this.newPlot.height, clickY));
+        this.newPlot.x = Math.max(40, Math.min(1160 - this.newPlot.width, clickX));
+        this.newPlot.y = Math.max(135, Math.min(620 - this.newPlot.height, clickY));
       }
     };
   }
