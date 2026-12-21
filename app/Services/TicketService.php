@@ -3,13 +3,17 @@
 namespace App\Services;
 
 use App\Exceptions\BookingException;
+use App\Mail\ETicketMail;
 use App\Models\Reservation;
 use App\Models\Ticket;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 
 class TicketService
 {
+
   /**
    * Issue a unique e-ticket for a settled reservation (idempotent).
    */
@@ -27,11 +31,27 @@ class TicketService
 
     $qrCodeHash = $this->generateSecureHash($reservation);
 
-    return Ticket::create([
+    $ticket = Ticket::create([
       'reservation_id' => $reservation->id,
       'qr_code_hash' => $qrCodeHash,
       'is_checked_in' => false,
     ]);
+
+    $reservation->loadMissing('user');
+
+    if ($reservation->user?->email) {
+      try {
+        Mail::to($reservation->user->email)->send(new ETicketMail($ticket));
+      } catch (\Throwable $e) {
+        Log::error('Failed to send E-Ticket email', [
+          'booking_code' => $reservation->booking_code,
+          'email' => $reservation->user->email,
+          'error' => $e->getMessage(),
+        ]);
+      }
+    }
+
+    return $ticket;
   }
 
   /**
