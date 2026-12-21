@@ -116,6 +116,7 @@ class PaymentService
     $grossAmount = (string) ($notification['gross_amount'] ?? '');
     $signatureKey = (string) ($notification['signature_key'] ?? '');
     $serverKey = (string) config('midtrans.server_key');
+    $secretKey = (string) config('midtrans.signature_secret_key');
 
     if ($orderId === '' || $statusCode === '' || $grossAmount === '' || $signatureKey === '') {
       Log::warning('Notification payload are empty', [
@@ -127,7 +128,7 @@ class PaymentService
       throw new BookingException('Notification payload are empty.');
     }
 
-    $expectedSignature = hash('sha512', $orderId . $statusCode . $grossAmount . $serverKey);
+    $expectedSignature = hash('sha512', $orderId . $statusCode . $grossAmount . $secretKey);
     if (!hash_equals($expectedSignature, $signatureKey)) {
       Log::warning('Midtrans signature mismatch', [
         'order_id' => $orderId,
