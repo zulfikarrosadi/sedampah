@@ -34,13 +34,14 @@ class VerifyMidtransSignature extends Command
     $grossAmount = (string) ($data['gross_amount'] ?? '');
     $received = (string) ($data['signature_key'] ?? '');
     $serverKey = (string) config('midtrans.server_key');
+    $secretKey = (string) config('midtrans.signature_secret_key');
 
     if ($orderId === '' || $statusCode === '' || $grossAmount === '' || $received === '') {
       $this->error('Payload is missing one of: order_id, status_code, gross_amount, signature_key.');
       return self::INVALID;
     }
 
-    $expected = hash('sha512', $orderId . $statusCode . $grossAmount . $serverKey);
+    $expected = hash('sha512', $orderId . $statusCode . $grossAmount . $secretKey);
     $matches = hash_equals($expected, $received);
 
     $this->table(
